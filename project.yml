@@ -1,0 +1,57 @@
+name: CloudTodo
+options:
+  bundleIdPrefix: com.cloudtodo
+  deploymentTarget:
+    iOS: "16.0"
+  projectVersion: "1.0"
+  createIntermediateGroups: true
+
+settings:
+  SWIFT_VERSION: "5.9"
+  IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+  CODE_SIGNING_ALLOWED: NO
+  CODE_SIGNING_REQUIRED: NO
+  CODE_SIGN_IDENTITY: ""
+
+targets:
+  CloudTodo:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: CloudTodo/App
+      - path: CloudTodo/Shared
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.cloudtodo.app
+      INFOPLIST:
+        CFBundleDisplayName: 云待办
+        CFBundleName: CloudTodo
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: false
+      TARGETED_DEVICE_FAMILY: "1,2"
+      SUPPORTED_PLATFORMS: iphoneos iphonesimulator
+      CODE_SIGNING_ALLOWED: NO
+      CODE_SIGNING_REQUIRED: NO
+
+  CloudTodoWidget:
+    type: appExtension
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: CloudTodoWidget
+      - path: CloudTodo/Shared
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.cloudtodo.app.widget
+      INFOPLIST:
+        CFBundleDisplayName: 云待办
+        CFBundleName: CloudTodoWidget
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+      TARGETED_DEVICE_FAMILY: "1,2"
+      SUPPORTED_PLATFORMS: iphoneos iphonesimulator
+      CODE_SIGNING_ALLOWED: NO
+      CODE_SIGNING_REQUIRED: NO
+    dependencies: []
