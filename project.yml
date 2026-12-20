@@ -23,14 +23,11 @@ targets:
       - path: CloudTodo/Shared
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.cloudtodo.app
+      GENERATE_INFOPLIST_FILE: YES
       INFOPLIST:
         CFBundleDisplayName: 云待办
         CFBundleName: CloudTodo
         UILaunchScreen: {}
-        UIApplicationSceneManifest:
-          UIApplicationSupportsMultipleScenes: false
-        NSAppTransportSecurity:
-          NSAllowsArbitraryLoads: false
       TARGETED_DEVICE_FAMILY: "1,2"
       SUPPORTED_PLATFORMS: iphoneos iphonesimulator
       CODE_SIGNING_ALLOWED: NO
@@ -45,6 +42,7 @@ targets:
       - path: CloudTodo/Shared
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.cloudtodo.app.widget
+      GENERATE_INFOPLIST_FILE: YES
       INFOPLIST:
         CFBundleDisplayName: 云待办
         CFBundleName: CloudTodoWidget
