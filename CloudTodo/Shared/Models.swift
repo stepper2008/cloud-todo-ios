@@ -42,21 +42,21 @@ struct TodoItem: Codable, Identifiable, Equatable {
     /// 解码时容忍云端缺失字段
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        task_key = c.decodeIfPresent(String.self, forKey: .task_key) ?? ""
-        text = c.decodeIfPresent(String.self, forKey: .text) ?? ""
-        done = c.decodeIfPresent(Bool.self, forKey: .done) ?? false
-        created = c.decodeIfPresent(String.self, forKey: .created)
-        due = c.decodeIfPresent(String.self, forKey: .due)
-        note = c.decodeIfPresent(String.self, forKey: .note)
-        done_time = c.decodeIfPresent(String.self, forKey: .done_time)
-        repeat_kind = c.decodeIfPresent(String.self, forKey: .repeat_kind)
-        custom_days = c.decodeIfPresent(Int.self, forKey: .custom_days)
-        last_done = c.decodeIfPresent(String.self, forKey: .last_done)
-        done_count = c.decodeIfPresent(Int.self, forKey: .done_count) ?? 0
-        month_day = c.decodeIfPresent(Int.self, forKey: .month_day)
-        deleted = c.decodeIfPresent(Bool.self, forKey: .deleted) ?? false
-        updated_at = c.decodeIfPresent(String.self, forKey: .updated_at)
-        owner_id = c.decodeIfPresent(String.self, forKey: .owner_id)
+        task_key = try c.decodeIfPresent(String.self, forKey: .task_key) ?? ""
+        text = try c.decodeIfPresent(String.self, forKey: .text) ?? ""
+        done = try c.decodeIfPresent(Bool.self, forKey: .done) ?? false
+        created = try c.decodeIfPresent(String.self, forKey: .created)
+        due = try c.decodeIfPresent(String.self, forKey: .due)
+        note = try c.decodeIfPresent(String.self, forKey: .note)
+        done_time = try c.decodeIfPresent(String.self, forKey: .done_time)
+        repeat_kind = try c.decodeIfPresent(String.self, forKey: .repeat_kind)
+        custom_days = try c.decodeIfPresent(Int.self, forKey: .custom_days)
+        last_done = try c.decodeIfPresent(String.self, forKey: .last_done)
+        done_count = try c.decodeIfPresent(Int.self, forKey: .done_count) ?? 0
+        month_day = try c.decodeIfPresent(Int.self, forKey: .month_day)
+        deleted = try c.decodeIfPresent(Bool.self, forKey: .deleted) ?? false
+        updated_at = try c.decodeIfPresent(String.self, forKey: .updated_at)
+        owner_id = try c.decodeIfPresent(String.self, forKey: .owner_id)
     }
 
     init() {}
@@ -97,6 +97,8 @@ struct TodoCounts {
     var todo: Int = 0
     var periodic: Int = 0
     var done: Int = 0
+
+    init() {}
 
     init(items: [TodoItem]) {
         let live = items.filter { !$0.deleted }
