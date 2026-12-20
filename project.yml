@@ -37,7 +37,7 @@ targets:
       CODE_SIGNING_REQUIRED: NO
 
   CloudTodoWidget:
-    type: appExtension
+    type: app-extension
     platform: iOS
     deploymentTarget: "16.0"
     sources:
