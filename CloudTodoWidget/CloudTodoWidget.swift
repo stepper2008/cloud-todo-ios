@@ -147,9 +147,3 @@ struct CloudTodoWidget: Widget {
         .supportedFamilies([.systemSmall, .systemMedium])
     }
 }
-
-#Preview(as: .systemMedium) {
-    CloudTodoWidget()
-} timeline: {
-    CountEntry(date: Date(), counts: TodoCounts(todo: 3, periodic: 2, done: 8))
-}
